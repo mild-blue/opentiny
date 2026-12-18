@@ -183,6 +183,12 @@ describe('browser.tinymce.core.selection.FragmentReaderTest', () => {
       assertFragmentHtml(frag, 'bc');
     });
 
+    it('Get fragment from partially selected li contents spanning an inline element', () => {
+      setHtml('<ul><li>a (Fy<sup>b+</sup>) c</li></ul>');
+      const frag = readFragment([ 0, 0, 0 ], 4, [ 0, 0, 1, 0 ], 2);
+      assertFragmentHtml(frag, 'y<sup>b+</sup>');
+    });
+
     it('Get fragment from fully selected li contents text in ul with trailing br', () => {
       setHtml('<ul><li>a<br></li></ul>');
       const frag = readFragment([ 0, 0, 0 ], 0, [ 0, 0, 0 ], 1);
@@ -204,7 +210,7 @@ describe('browser.tinymce.core.selection.FragmentReaderTest', () => {
     it('Get fragment from two partially selected li:s in nested structure', () => {
       setHtml('<ol><li>ab<ol><li>cd</li></ol></li></ol>');
       const frag = readFragment([ 0, 0, 0 ], 1, [ 0, 0, 1, 0, 0 ], 1);
-      assertFragmentHtml(frag, '<ol><li>b<ol><li>c</li></ol></li></ol>');
+      assertFragmentHtml(frag, 'b<ol><li>c</li></ol>');
     });
   });
 
