@@ -185,7 +185,7 @@ describe('browser.tinymce.core.selection.FragmentReaderTest', () => {
 
     it('Get fragment from partially selected li contents spanning an inline element', () => {
       setHtml('<ul><li>a (Fy<sup>b+</sup>) c</li></ul>');
-      const frag = readFragment([ 0, 0, 0 ], 5, [ 0, 0, 1, 0 ], 2);
+      const frag = readFragment([ 0, 0, 0 ], 4, [ 0, 0, 1, 0 ], 2);
       assertFragmentHtml(frag, 'y<sup>b+</sup>');
     });
 
