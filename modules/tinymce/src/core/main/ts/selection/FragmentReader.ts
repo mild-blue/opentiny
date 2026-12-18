@@ -1,5 +1,5 @@
 import { Arr, Fun, Obj, Optional, Strings } from '@ephox/katamari';
-import { Compare, Css, Insert, Replication, SelectorFind, SugarElement, SugarFragment, SugarNode, Traverse } from '@ephox/sugar';
+import { Compare, Css, Insert, Replication, SelectorFind, SugarElement, SugarFragment, SugarNode } from '@ephox/sugar';
 
 import Schema from '../api/html/Schema';
 import * as ElementType from '../dom/ElementType';
@@ -35,16 +35,10 @@ const wrap = (innerElm: SugarElement<Node>, elms: SugarElement<Node>[]) => {
   return elms.length > 0 ? SugarFragment.fromElements([ wrapped ]) : wrapped;
 };
 
-const directListWrappers = (commonAnchorContainer: SugarElement<Node>) => {
-  if (ElementType.isListItem(commonAnchorContainer)) {
-    return Traverse.parent(commonAnchorContainer).filter(ElementType.isList).fold(
-      Fun.constant([]),
-      (listElm) => [ commonAnchorContainer, listElm ]
-    );
-  } else {
-    return ElementType.isList(commonAnchorContainer) ? [ commonAnchorContainer ] : [ ];
-  }
-};
+// A partial selection inside one li is copied as inline content, not as a list item,
+// so pasting it mid-item doesn't split the target li (mild-blue/slp#18445)
+const directListWrappers = (commonAnchorContainer: SugarElement<Node>) =>
+  ElementType.isList(commonAnchorContainer) ? [ commonAnchorContainer ] : [ ];
 
 const getWrapElements = (rootNode: SugarElement<Node>, rng: Range, schema: Schema) => {
   const commonAnchorContainer = SugarElement.fromDom(rng.commonAncestorContainer);
